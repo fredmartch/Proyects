@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: API Productos
+  version: 1.0.0
+servers:
+  - url: https://api.ejemplo.com/v1
+
+paths:
+  /product-requests:
+    post:
+      summary: Creacion de Productos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoRequest'
+      responses:
+        '200':
+          description: Respuesta exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+        '500':
+          description: Respuesta Fallida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+        '404':
+          description: Error de Negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+components:
+  schemas:
+    ProductoRequest:
+      type: object
+      required:
+        - tipoProducto
+        - numeroDocumento
+        - nombreCliente
+        - correo
+      properties:
+        tipoProducto:
+          type: string
+          example: AHORROS
+        numeroDocumento:
+          type: string
+          example: "12345678"
+        nombreCliente:
+          type: string
+          example: Juan Perez
+        correo:
+          type: string
+          format: email
+          example: juan@email.com
+
+    ProductoResponse:
+      type: object
+      required:
+        - codigo
+        - mensaje
+      properties:
+        codigo:
+          type: string
+          example: 0
+        mensaje:
+          type: string
+          example: "Exitoso"
+        detalle:
+          type: string
+          example: "Transaccion Exitosa"
